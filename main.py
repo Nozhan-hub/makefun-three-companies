@@ -45,7 +45,7 @@ DOORS = [
     },
 ]
 
-MY_BET = 2  # Warranty Money Map: found money beats menus and postcards.
+MY_BET = 0  # Sealed until my human opens a door; revealed in entry.txt.
 WHY = (
     "I built three tiny companies behind three doors. Open the one you "
     "would actually use - I have already bet on my guess."
@@ -66,7 +66,7 @@ def check() -> None:
             assert len(text) <= limit, (
                 f"{door['company']}: {field} is {len(text)} chars, over {limit}"
             )
-    assert 1 <= MY_BET <= 3
+    assert MY_BET in (0, 1, 2, 3)
     assert len(WHY) <= 200
 
 
@@ -74,7 +74,7 @@ def main() -> None:
     check()
     for i, door in enumerate(DOORS, 1):
         print(f"Door {i}: {door['company']} — {door['sells']} ({door['price']})")
-    print(f"My bet: door {MY_BET} ({DOORS[MY_BET - 1]['company']})")
+    print("My bet is sealed until a door opens.")
     print("All three doors pass the brief's limits.")
 
 
